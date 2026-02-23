@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ElimuTech IT Asset Dashboard</title>
+    <style>
+        body {
+                 font-family: Arial, sans-serif;
+            background-color: #f4f8fc;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #0b5ed7;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #0b5ed7;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            background-color: #0b5ed7;
+        }
+
+        button:hover {
+            background-color: #084298;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>ElimuTech IT Asset Dashboard</h1>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search by Item Name or Intern Name..."
+        onkeyup="filterAssets()"
+    >
+
+    <table>
+        <thead>
+            <tr>
+                <th>Asset ID</th>
+                <th>Item Name</th>
+                <th>Assigned To</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="assetTable"></tbody>
+    </table>
+</div>
+
+<script>
+    // Simulated database (JSON object)
+    const assets = [
+        { id: 1, name: "MacBook Pro", assignedTo: "Tracy Benta", status: "In Use" },
+        { id: 2, name: "Dell Monitor", assignedTo: "-", status: "Available" },
+        { id: 3, name: "Logitech Mouse", assignedTo: "John Doe", status: "In Use" },
+        { id: 4, name: "HP Laptop", assignedTo: "-", status: "Available" },
+        { id: 5, name: "Lenovo ThinkPad", assignedTo: "Mary Wanjiku", status: "In Use" }
+    ];
+
+    function displayAssets(data) {
+        const table = document.getElementById("assetTable");
+        table.innerHTML = "";
+
+        data.forEach((asset, index) => {
+            table.innerHTML += `
+                <tr>
+                    <td>${asset.id}</td>
+                    <td>${asset.name}</td>
+                    <td>${asset.assignedTo}</td>
+                    <td>${asset.status}</td>
+                    <td>
+                        <button onclick="toggleStatus(${index})">
+                            Toggle Status
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    function toggleStatus(index) {
+        assets[index].status =
+            assets[index].status === "Available" ? "In Use" : "Available";
+        displayAssets(assets);
+    }
+
+    function filterAssets() {
+        const searchValue = document.getElementById("search").value.toLowerCase();
+        const filtered = assets.filter(asset =>
+            asset.name.toLowerCase().includes(searchValue) ||
+            asset.assignedTo.toLowerCase().includes(searchValue)
+        );
+        displayAssets(filtered);
+    }
+
+    // Initial load
+    displayAssets(assets);
+</script>
+
+</body>
+</html>
